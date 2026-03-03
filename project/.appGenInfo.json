@@ -1,0 +1,23 @@
+{
+  "generationParameters": {
+    "generationDate": "Sun Feb 22 2026 18:57:33 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "http://sapq4p.petrom.com:443/sap/opu/odata/sap/ZFFX_PIF_SRV",
+    "appName": "project",
+    "appTitle": "PIF:Monitor",
+    "appDescription": "Update and monitor projects",
+    "appNamespace": "",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.145.0",
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.20.3",
+    "template": "Basic V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

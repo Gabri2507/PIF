@@ -1,0 +1,152 @@
+_schema-version: "3.2"
+ID: monitor
+version: 0.0.1
+description: Monitor app - ZIP-based deployment (html5-apps-repo + destination-content)
+
+modules:
+
+  # === Approuter ===
+  - name: monitor-approuter
+    type: nodejs
+    path: monitor-approuter
+    requires:
+      - name: uaa_monitor
+      - name: monitor_html_repo_runtime
+      - name: monitor-connectivity
+      - name: monitor-destination-service
+    parameters:
+      memory: 256M
+      disk-quota: 256M
+    build-parameters:
+      builder: npm
+
+  # === Destination Content (links repo host + xsuaa via service-keys) ===
+  - name: monitor-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: monitor-destination-service
+        parameters:
+          content-target: true
+      - name: monitor_html_repo_host
+        parameters:
+          service-key:
+            name: monitor-repo-host-key
+      - name: uaa_monitor
+        parameters:
+          service-key:
+            name: monitor-uaa-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            # virtual destination that points to html5-apps-repo host via service-key
+            - Name: monitor_html_repo_host
+              ServiceInstanceName: monitor-html5-service
+              ServiceKeyName: monitor-repo-host-key
+              sap.cloud.service: monitor
+            # virtual destination that points to xsuaa via service-key
+            - Name: monitor_uaa
+              Authentication: OAuth2UserTokenExchange
+              ServiceInstanceName: monitor-xsuaa-service
+              ServiceKeyName: monitor-uaa-key
+              sap.cloud.service: monitor
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+
+  # === App Content (uploads the ZIP to the repo host) ===
+  - name: monitor-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: monitor_html_repo_host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources/
+      requires:
+        - name: monitor
+          artifacts:
+            - project/monitor.zip         
+          target-path: resources/
+
+  # === HTML5/UI5 Application (build produces monitor.zip) ===
+  - name: monitor
+    type: html5
+    path: project
+    build-parameters:
+      builder: custom
+      commands:
+        - npm install
+        - npm run zip
+      build-result: dist
+      supported-platforms: []
+
+resources:
+
+  # === HTML5 Repo Runtime  ===
+  - name: monitor_html_repo_runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+
+  # === HTML5 Repo Host ===
+  - name: monitor_html_repo_host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+      service-name: monitor-html5-service
+
+  # === XSUAA Auth ===
+  - name: uaa_monitor
+    type: org.cloudfoundry.managed-service
+    parameters:
+      path: ./xs-security.json
+      service: xsuaa
+      service-name: monitor-xsuaa-service
+      service-plan: application
+
+  # === Connectivity service ===
+  - name: monitor-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+
+  # === Destination service ===
+  - name: monitor-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      service-name: monitor-destination-service
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            destinations:
+
+              # UI5 
+              - Name: ui5
+                URL: https://ui5.sap.com
+                Type: HTTP
+                ProxyType: Internet
+                Authentication: NoAuthentication
+
+              # OnPrem Q4P destination (Principal Propagation)
+              - Name: Q4P_010_BAS_connection_SSO_enabled
+                URL: https://sapq4p.petrom.com:443  
+                Type: HTTP
+                ProxyType: OnPremise
+                Authentication: PrincipalPropagation
+                CloudConnectorLocationId: SAPHECQa
+                WebIDEEnabled: true
+
+            existing_destinations_policy: update
+        version: 1.0.0
+
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true

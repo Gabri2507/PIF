@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZFFX_PIF_SRV" xml:lang="ro" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="PiFProject" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Bukrs"/>
+                    <PropertyRef Name="Pspid"/>
+                </Key>
+                <Property Name="Bukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Cod companie" sap:creatable="false" sap:updatable="false" sap:semantics="Company Code"/>
+                <Property Name="ProjectFolder" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="PiF Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Project Status"/>
+                <Property Name="Groupid" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Group ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Group ID"/>
+                <Property Name="Pspid" Type="Edm.String" Nullable="false" MaxLength="24" sap:unicode="false" sap:label="Def. proiect" sap:creatable="false" sap:updatable="false" sap:semantics="Project ID"/>
+                <Property Name="Aktiv" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Dată capitaliz." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:semantics="Capitalization Date"/>
+                <Property Name="Groupidtmstmp" Type="Edm.String" Nullable="false" MaxLength="19" sap:unicode="false" sap:label="Gr.ID Timestamp" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Group ID"/>
+                <Property Name="Post1" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Descriere" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:semantics="Project Description"/>
+                <Property Name="Auccc" Type="Edm.Decimal" Precision="15" Scale="3" sap:unicode="false" sap:unit="Currcc" sap:label="Sumă" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Amount"/>
+                <Property Name="Currcc" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:label="Mdă domeniu CO" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Area Currency - CO"/>
+                <Property Name="Auclc" Type="Edm.Decimal" Precision="15" Scale="3" sap:unicode="false" sap:unit="Currlc" sap:label="Sumă" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Amount"/>
+                <Property Name="Currlc" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:label="Monedă locală" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Local Currency"/>
+                <Property Name="Mngr" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Projektleiter" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:semantics="Project Manager"/>
+                <Property Name="MngrName" Type="Edm.String" Nullable="false" MaxLength="80" sap:unicode="false" sap:label="Nume complet" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Manager Name"/>
+                <Property Name="MngrEmail" Type="Edm.String" Nullable="false" MaxLength="241" sap:unicode="false" sap:label="Adresă e-mail" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Manager Email"/>
+                <NavigationProperty Name="PiFProjectWBSSet" Relationship="ZFFX_PIF_SRV.ProjectToWBS" FromRole="FromRole_ProjectToWBS" ToRole="ToRole_ProjectToWBS"/>
+                <NavigationProperty Name="ProjectToWBS1" Relationship="ZFFX_PIF_SRV.ProjectToWBS1" FromRole="FromRole_ProjectToWBS1" ToRole="ToRole_ProjectToWBS1"/>
+            </EntityType>
+            <EntityType Name="SendEmail" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ProjectID"/>
+                </Key>
+                <Property Name="Body" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Subject" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="To" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProjectID" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="PiFProjectWBS" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Bukrs"/>
+                    <PropertyRef Name="Pspid"/>
+                    <PropertyRef Name="Posid"/>
+                </Key>
+                <Property Name="Bukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:semantics="Company code"/>
+                <Property Name="Pspid" Type="Edm.String" Nullable="false" MaxLength="24" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:semantics="Project def."/>
+                <Property Name="Posid" Type="Edm.String" Nullable="false" MaxLength="24" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:semantics="WBS Element"/>
+                <Property Name="PlcoPd" Type="Edm.Decimal" Precision="15" Scale="3" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Plan cost (prj)"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:creatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="PiF Status"/>
+                <Property Name="Mngr" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Proj. manager"/>
+                <Property Name="Post1" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Description"/>
+                <Property Name="PlcoPr" Type="Edm.Decimal" Precision="15" Scale="3" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Plan cost (WBS)"/>
+                <Property Name="Auccc" Type="Edm.Decimal" Precision="15" Scale="3" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Amount"/>
+                <Property Name="Currcc" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="COarea currency"/>
+                <Property Name="Auclc" Type="Edm.Decimal" Precision="15" Scale="3" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Amount"/>
+                <Property Name="Currlc" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Local Currency"/>
+                <Property Name="Comit" Type="Edm.Decimal" Precision="15" Scale="3" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="PO Commitment"/>
+                <Property Name="Aktiv" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:creatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Capitaliz. date"/>
+                <Property Name="Location" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Location"/>
+                <Property Name="Invstmt" Type="Edm.Boolean" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Inv. material"/>
+                <Property Name="Retirement" Type="Edm.Boolean" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Ret. necessary"/>
+                <Property Name="Dprcollector" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:creatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="DPR collector"/>
+                <Property Name="Extension" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Ext. of asset"/>
+                <Property Name="Inspectinterval" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Insp. interval"/>
+                <Property Name="Responsible" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Asset resp.pers"/>
+                <Property Name="Customid" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Custom ID"/>
+                <Property Name="Comment" Type="Edm.String" MaxLength="2000" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Comment"/>
+                <Property Name="Groupid" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:creatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Group ID"/>
+                <Property Name="Groupidtmstmp" Type="Edm.String" MaxLength="19" sap:unicode="false" sap:creatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Gr.ID Timestamp"/>
+                <Property Name="CostCenter" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Req.cost center"/>
+                <Property Name="ExcelFile" Type="Edm.Binary" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Excel File"/>
+            </EntityType>
+            <EntityType Name="Substitution" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Bukrs"/>
+                </Key>
+                <Property Name="Bukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Subst" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubstName" Type="Edm.String" MaxLength="80" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubstEmail" Type="Edm.String" MaxLength="241" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <ComplexType Name="ReturnMessage">
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Tip mesaj" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Message type"/>
+                <Property Name="Id" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Clasă de mesaje" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Message Class"/>
+                <Property Name="Number" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Număr mesaj" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Message Number"/>
+                <Property Name="Message" Type="Edm.String" Nullable="false" MaxLength="220" sap:label="Text de mesaj" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Message Text"/>
+                <Property Name="LogMsgNo" Type="Edm.String" Nullable="false" MaxLength="6" sap:label="Număr mesaj" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="Message Number"/>
+            </ComplexType>
+            <Association Name="ProjectToWBS1" sap:content-version="1">
+                <End Type="ZFFX_PIF_SRV.PiFProject" Multiplicity="1" Role="FromRole_ProjectToWBS1"/>
+                <End Type="ZFFX_PIF_SRV.PiFProjectWBS" Multiplicity="*" Role="ToRole_ProjectToWBS1"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_ProjectToWBS1">
+                        <PropertyRef Name="Bukrs"/>
+                        <PropertyRef Name="Pspid"/>
+                    </Principal>
+                    <Dependent Role="ToRole_ProjectToWBS1">
+                        <PropertyRef Name="Bukrs"/>
+                        <PropertyRef Name="Pspid"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="ProjectToWBS" sap:content-version="1">
+                <End Type="ZFFX_PIF_SRV.PiFProject" Multiplicity="1" Role="FromRole_ProjectToWBS"/>
+                <End Type="ZFFX_PIF_SRV.PiFProjectWBS" Multiplicity="*" Role="ToRole_ProjectToWBS"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_ProjectToWBS">
+                        <PropertyRef Name="Bukrs"/>
+                        <PropertyRef Name="Pspid"/>
+                    </Principal>
+                    <Dependent Role="ToRole_ProjectToWBS">
+                        <PropertyRef Name="Bukrs"/>
+                        <PropertyRef Name="Pspid"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZFFX_PIF_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="PiFProjectSet" EntityType="ZFFX_PIF_SRV.PiFProject" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="SendEmailCollection" EntityType="ZFFX_PIF_SRV.SendEmail" sap:content-version="1"/>
+                <EntitySet Name="PiFProjectWBSSet" EntityType="ZFFX_PIF_SRV.PiFProjectWBS" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="SubstitutionSet" EntityType="ZFFX_PIF_SRV.Substitution" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="ProjectToWBSSet" Association="ZFFX_PIF_SRV.ProjectToWBS" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="PiFProjectSet" Role="FromRole_ProjectToWBS"/>
+                    <End EntitySet="PiFProjectWBSSet" Role="ToRole_ProjectToWBS"/>
+                </AssociationSet>
+                <AssociationSet Name="ProjectToWBS1Set" Association="ZFFX_PIF_SRV.ProjectToWBS1" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="PiFProjectSet" Role="FromRole_ProjectToWBS1"/>
+                    <End EntitySet="PiFProjectWBSSet" Role="ToRole_ProjectToWBS1"/>
+                </AssociationSet>
+                <FunctionImport Name="UpdateWBSFields" ReturnType="ZFFX_PIF_SRV.ReturnMessage" m:HttpMethod="POST">
+                    <Parameter Name="ProjectID" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="CompanyCode" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="Dprcollector" Type="Edm.String" Mode="In" MaxLength="50"/>
+                    <Parameter Name="Aktiv" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                </FunctionImport>
+                <FunctionImport Name="StartProject" ReturnType="ZFFX_PIF_SRV.ReturnMessage" m:HttpMethod="POST">
+                    <Parameter Name="ProjectID" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="CompanyCode" Type="Edm.String" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="AcceptProject" ReturnType="ZFFX_PIF_SRV.ReturnMessage" m:HttpMethod="POST">
+                    <Parameter Name="ProjectID" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="CompanyCode" Type="Edm.String" Mode="In"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="https://SAPQ4P.PETROM.COM:443/sap/opu/odata/sap/ZFFX_PIF_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://SAPQ4P.PETROM.COM:443/sap/opu/odata/sap/ZFFX_PIF_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

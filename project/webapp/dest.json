@@ -1,0 +1,45 @@
+[
+    {
+        "Description": "SAP Q4P / 010 Gateway via SSO",
+        "WebIDEEnabled": "true",
+        "sap-client": "010",
+        "Name": "Q4P_010_BAS_connection_BasicAuth",
+        "WebIDEUsage": "odata_abap,dev_abap,ui5_execute_abap",
+        "Type": "HTTP",
+        "HTML5.DynamicDestination": "true",
+        "Authentication": "BasicAuthentication",
+        "CloudConnectorLocationId": "SAPHECQa",
+        "ProxyType": "OnPremise",
+        "WebIDESystem": "Q4P",
+        "Host": "http://sapq4p.petrom.com:443",
+        "WebIDEExposedHost": "sapq4p.petrom.com"
+    },
+     {
+        "Description": "SAP D4P / 010 Gateway via SSO",
+        "Type": "HTTP",
+        "HTML5.DynamicDestination": "true",
+        "Authentication": "PrincipalPropagation",
+        "WebIDEUsage": "odata_abap,dev_abap,ui5_execute_abap",
+        "Name": "D4P_010_BAS_connection_SSO_enabled",
+        "WebIDEEnabled": "true",
+        "CloudConnectorLocationId": "SAPHECDev",
+        "ProxyType": "OnPremise",
+        "sap-client": "010",
+        "WebIDESystem": "D4P",
+        "Host": "http://sapd4p.petrom.com:443",
+        "WebIDEExposedHost": "sapd4p.petrom.com"
+    },
+     {
+        "Name": "BA1_BAS_Connection",
+        "Type": "HTTP",
+        "Authentication": "SAMLAssertion",
+        "ProxyType": "Internet",
+        "HTML5.DynamicDestination": "true",
+        "Description": "Connection to Cloud ABAP Runtime",
+        "HTML5.Timeout": "60000",
+        "WebIDEEnabled": "true",
+        "sap-client": "100",
+        "WebIDEUsage": "odata_abap,dev_abap",
+        "Host": "https://c9bd5cfd-b5ab-4f64-bcce-5231939d89ed.abap.eu10.hana.ondemand.com"
+    } 
+]

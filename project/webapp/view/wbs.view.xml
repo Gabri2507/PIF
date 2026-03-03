@@ -1,0 +1,82 @@
+<mvc:View controllerName="project.controller.wbs"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:t="sap.ui.table"
+    xmlns="sap.m">
+<Page id="objectPage" title="{local>/headerTitle}">
+    <headerContent>
+      <Toolbar id="Toolbar">
+        <ToolbarSpacer id="ToolbarSpacer1"/>
+        <Button id="Button4" text="{i18n>edit}" press=".onEdit" visible="{= !${ui>/editMode} }"/>
+        <Button id="Button5" text="{i18n>save}" type="Emphasized" press=".onSave" visible="{ui>/editMode}"/>
+        <Button id="Button6" text="{i18n>cancel}" press=".onCancel" visible="{ui>/editMode}"/>
+      </Toolbar>
+    </headerContent>
+
+    <content>
+      <VBox id="VBox">
+
+        <t:Table id="wbsTable"
+                 selectionMode="None"
+                 rows="{ path: 'local>/WBS' }">
+
+          <t:columns>
+            <t:Column id="Column5" width="12rem">
+              <Label id="Label2" text="WBS Element"/>
+              <t:template>
+                <Text id="Text9" text="{local>WbsElement}"/>
+              </t:template>
+            </t:Column>
+
+            <t:Column id="Column6" width="20rem">
+              <Label id="Label3" text="Description"/>
+              <t:template>
+                <Text id="Text10" text="{local>Description}"/>
+              </t:template>
+            </t:Column>
+
+            <t:Column id="Column7" width="10rem" hAlign="End">
+              <Label id="Label4" text="Amount"/>
+              <t:template>
+                <Text id="Text11" text="{local>Amount}"/>
+              </t:template>
+            </t:Column>
+
+            <t:Column id="Column8" width="6rem">
+              <Label id="Label5" text="Currency"/>
+              <t:template>
+                <Text id="Text12" text="{local>Currency}"/>
+              </t:template>
+            </t:Column>
+
+            <t:Column id="Column9" width="14rem">
+              <Label id="Label6" text="Capitaliz. date"/>
+              <t:template>
+                <DatePicker id="DatePicker"
+                  value="{
+                    path: 'local>CapitalizDate',
+                    type: 'sap.ui.model.type.Date',
+                    formatOptions: { pattern: 'yyyy-MM-dd' }
+                  }"
+                  displayFormat="yyyy-MM-dd"
+                  valueFormat="yyyy-MM-dd"
+                  editable="{ui>/editMode}"
+                  change=".onFieldChange"/>
+              </t:template>
+            </t:Column>
+
+            <t:Column id="Column10" width="12rem">
+              <Label id="Label7" text="DPR collector"/>
+              <t:template>
+                <Input id="Input"
+                  value="{local>Drpcollector}"
+                  editable="{ui>/editMode}"
+                  liveChange=".onFieldChange"/>
+              </t:template>
+            </t:Column>
+          </t:columns>
+
+        </t:Table>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>    

@@ -1,0 +1,91 @@
+<mvc:View controllerName="project.controller.project"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+     <content>
+      <Table id="projectsTable"
+             mode="SingleSelectLeft"
+             growing="true"
+             growingScrollToLoad="true"
+             noDataText="{i18n>ProjectsInfoError}"
+             items="{
+               path: '/PiFProjectSet',
+               parameters: {
+                 $select: 'Pspid,Bukrs,Status,MngrName,MngrEmail'
+               }
+             }"
+             updateFinished=".onUpdateFinished">
+
+        <headerToolbar>
+          <Toolbar id="Toolbar1">
+
+            <!-- Title -->
+            <Title id="Title" text="{Projects}" level="H3"/>
+
+            <ToolbarSpacer id="ToolbarSpacer"/>
+
+            <!-- Filter: Project ID -->
+            <Label id="Label" text="Project ID" labelFor="inpPspid"/>
+            <Input id="inpPspid"
+                   width="12rem"
+                   placeholder="Type project ID"
+                   liveChange=".onFilterLiveChange" />
+
+            <ToolbarSeparator id="ToolbarSeparator"/>
+
+            <!-- Filter: Manager Name -->
+            <Label id="Label1" text="Manager Name" labelFor="inpMngr"/>
+            <Input id="inpMngr"
+                   width="14rem"
+                   placeholder="Type manager name"
+                   liveChange=".onFilterLiveChange" />
+
+            <ToolbarSeparator id="ToolbarSeparator1"/>
+
+            <!-- Apply / Clear -->
+            <Button id="Button" text="Apply" type="Emphasized" press=".onApplyFilters" />
+            <Button id="Button1" text="Clear"  press=".onClearFilters" />
+
+            <ToolbarSeparator id="ToolbarSeparator2"/>
+
+            <!-- Accept -->
+            <Button id="Button2" text="{i18n>Accept}" type="Emphasized" press=".onAccept"/>
+
+            
+ <ToolbarSeparator id="_IDGenToolbarSeparator1" />
+    <ProgressIndicator id="_IDGenProgressIndicator"
+        width="14rem"
+        visible="{vm>/loading}"
+        percentValue="{vm>/progress}"
+        state="Information"
+        showValue="true"
+        displayValue="{= ${vm>/progress} === 100 ? 'Loaded' : 'Loading… ' + ${vm>/progress} + '%'}" />
+
+
+
+          </Toolbar>
+        </headerToolbar>
+
+        <columns>
+          <Column id="Column" width="12rem"><Text id="Text" text="Project ID"/></Column>
+          <Column id="Column1" width="8rem"><Text id="Text1" text="Company Code"/></Column>
+          <Column id="Column2" width="10rem"><Text id="Text2" text="PIF Status"/></Column>
+          <Column id="Column3" width="16rem"><Text id="Text3" text="Full Name"/></Column>
+          <Column id="Column4" width="20rem"><Text id="Text4" text="Email"/></Column>
+        </columns>
+
+        <items>
+          <ColumnListItem id="ColumnListItem">
+            <cells>
+              <ObjectIdentifier id="ObjectIdent" title="{Pspid}"/>
+              <Text id="Text5" text="{Bukrs}"/>
+              <Text id="Text6" text="{Status}"/>
+              <Text id="Text7" text="{MngrName}"/>
+              <Text id="Text8" text="{MngrEmail}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+    </Page>
+</mvc:View>
